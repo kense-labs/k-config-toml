@@ -5,17 +5,17 @@ import std;
 struct Entry { key: u8[..127] = "", value: u8[..255] = "", layer: i64 = 0, line: i64 = 0 }
 struct Config { items: Entry[128] = [Entry { .. }; 128], n: i64 = 0, last: i64 = -1 }
 struct Error { line: i64 = 0, key: u8[..127] = "" }
-fn toml_diagnostic(err: Error&) -> u8[>..] { return str("line ", err.line, " key ", err.key); }
-fn find_key(cfg: Config&, name: const u8[:]) -> i64 {
+inline fn toml_diagnostic(err: Error&) -> u8[>..] { return str("line ", err.line, " key ", err.key); }
+inline fn find_key(cfg: Config&, name: const u8[:]) -> i64 {
     for i in cfg.n { if cfg.items[i].key[..] == name { return i; } } return -1;
 }
-fn valid_name(s: const u8[:]) -> bool {
+inline fn valid_name(s: const u8[:]) -> bool {
     if s.len == 0 || s.len > 127 { return false; }
     for j in s.len { let c = s[j]; if (c == '-' || c == '.') { continue; }
         if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_') { return false; } }
     return true;
 }
-fn strip(s: const u8[:]) -> const u8[:] {
+inline fn strip(s: const u8[:]) -> const u8[:] {
     var quote: u8 = 0;
     for i in s.len { let c = s[i];
         if quote != 0 { if c == quote { quote = 0; } }
