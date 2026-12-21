@@ -3,8 +3,16 @@
 建议导入名为 `config_toml`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_toml(input, options) -> Result
-toml_diagnostic(error) -> Diagnostic
+reset(cfg)
+count(cfg) -> i64
+find_key(cfg, name) -> i64
+has(cfg, name) -> bool
+get(cfg, name) -> const u8[:]
+get_or(cfg, name, fallback) -> const u8[:]
+get_i64(cfg, name, fallback) -> i64
+get_bool(cfg, name, fallback) -> bool
+parse_toml(cfg, text, layer, err) -> bool
+toml_diagnostic(err) -> u8[>..]
 ```
 
 | 契约 | 含义 |

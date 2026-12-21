@@ -2,6 +2,14 @@
 
 All notable changes to `k-config-toml` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `reset`, `count`, `has`, `get`, `get_or`, `get_i64`, and `get_bool` to `config_toml`.
+
+### Changed
+- Replaced full `Config` struct copying and per-line heap string allocations in `parse_toml` with staged writes and a zero-allocation line scanner.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

@@ -20,7 +20,7 @@ TOML 单层表、裸键、字符串、布尔及十进制整数子集。最多 12
 Install via the K package manager (`k >= 0.8.5`) with SemVer range resolution:
 
 ```sh
-k add kense-labs/k-config-toml --version "^0.2.2"
+k add kense-labs/k-config-toml --version "^0.3.0"
 k lock
 k audit
 ```
