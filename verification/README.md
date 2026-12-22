@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `a1f2f8b11041a0f71319d34fdfac57b607eae777`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `61e32dfc16bd0685f04989fff44efbd4e58ef6ef`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为TOML 单层表、裸键、字符串、布尔及十进制整数子集。最多 128 项，保留行号和层号，整层提交，不解码反斜线转义。
 - [独立判据及枚举](model.k) 生成 64 个观察值，期望为真的有 56 个，为假的有 8 个。
 - 输入边界为8 个键的所有二元组合，同层重复诊断及跨层回滚。
-- 契约文件 SHA-256 为 `1615ea4617150f79e78acc6708a6f66f1506071a8dbf61832fab6d0c00e483bd`。
+- 契约文件 SHA-256 为 `948a5050dbb3d1e0534dab90bd90b70fea8e6c0f44aeb907b40ba508fd40b64f`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if id >= 0 && next.items[id].layer == layer { return false; }` 改为 `        if id >= 0 && next.items[id].layer > layer { return false; }` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if s_k[j & 127][..] == path[..] { return false; }` 改为 `if false { return false; }` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
